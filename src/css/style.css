@@ -797,6 +797,25 @@ p {
     gap: 24px;
 }
 
+.participationMapContainer {
+    position: relative;
+}
+
+.constituencyPreview {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 1;
+    max-width: min(260px, 60%);
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--shadow);
+    pointer-events: none;
+}
+
 .attendanceMap {
     width: 100%;
     max-height: 760px;

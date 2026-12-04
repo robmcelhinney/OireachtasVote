@@ -1,0 +1,52 @@
+{
+    "seanad": 26,
+    "dailStartDate": "2020-03-30",
+    "dailEndDate": "2025-01-29",
+    "totalVotes": 499,
+    "dateCreated": "04/12/2026 19:01:36",
+    "parties": [
+        {
+            "value": "Fianna_Fáil",
+            "label": "Fianna Fáil"
+        },
+        {
+            "value": "Fine_Gael",
+            "label": "Fine Gael"
+        },
+        {
+            "value": "Green_Party",
+            "label": "Green Party"
+        },
+        {
+            "value": "Independent",
+            "label": "Independent"
+        },
+        {
+            "value": "Labour_Party",
+            "label": "Labour Party"
+        },
+        {
+            "value": "Sinn_Féin",
+            "label": "Sinn Féin"
+        }
+    ],
+    "partyAverages": {
+        "Independent": 40.3,
+        "Green Party": 48.64,
+        "Fianna Fáil": 55.09,
+        "Labour Party": 61.97,
+        "Fine Gael": 68.62,
+        "Sinn Féin": 73.59
+    },
+    "partyMedian": {
+        "Independent": 39.08,
+        "Green Party": 47.49,
+        "Fianna Fáil": 55.71,
+        "Labour Party": 64.73,
+        "Sinn Féin": 70.86,
+        "Fine Gael": 73.05
+    },
+    "excludedDivisions": [],
+    "duplicateVoters": [],
+    "incompleteMembers": []
+}

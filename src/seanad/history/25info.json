@@ -1,0 +1,57 @@
+{
+    "seanad": 25,
+    "dailStartDate": "2016-04-25",
+    "dailEndDate": "2020-03-29",
+    "totalVotes": 517,
+    "dateCreated": "04/12/2026 19:01:36",
+    "parties": [
+        {
+            "value": "Fianna_Fáil",
+            "label": "Fianna Fáil"
+        },
+        {
+            "value": "Fine_Gael",
+            "label": "Fine Gael"
+        },
+        {
+            "value": "Green_Party",
+            "label": "Green Party"
+        },
+        {
+            "value": "Independent",
+            "label": "Independent"
+        },
+        {
+            "value": "Labour_Party",
+            "label": "Labour Party"
+        },
+        {
+            "value": "Sinn_Féin",
+            "label": "Sinn Féin"
+        }
+    ],
+    "partyAverages": {
+        "Fianna Fáil": 37.3,
+        "Independent": 37.48,
+        "Green Party": 47.28,
+        "Labour Party": 48.82,
+        "Sinn Féin": 75.17,
+        "Fine Gael": 78.24
+    },
+    "partyMedian": {
+        "Independent": 39.07,
+        "Fianna Fáil": 39.36,
+        "Green Party": 47.28,
+        "Labour Party": 49.71,
+        "Sinn Féin": 75.63,
+        "Fine Gael": 78.24
+    },
+    "excludedDivisions": [],
+    "duplicateVoters": [
+        {
+            "uri": "https://data.oireachtas.ie/ie/oireachtas/division/house/seanad/25/2018-02-21/vote_2",
+            "member_id": "Paul-Daly.S.2016-04-25"
+        }
+    ],
+    "incompleteMembers": []
+}

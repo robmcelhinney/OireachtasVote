@@ -25,7 +25,7 @@ const useStyles = makeStyles({
 	}
 });
 
-const Info = ({info}) => {
+const Info = ({info, includeZeroVotes = false}) => {
 	const [medians, setMedians] = useState(
 		[]
 	);
@@ -64,7 +64,7 @@ const Info = ({info}) => {
 			</CardContent>
 			<CardContent>
 				<PartyValueList dict={averages}/>
-				<p id={"averages-exemption"}>*Party Averages & Medians exclude any members without votes.</p>
+				<p id={"averages-exemption"}>{includeZeroVotes ? "*Party averages and medians include members with eligible votes, even if they cast none." : "*Party Averages & Medians exclude any members without votes."}</p>
 			</CardContent>
 		</Card>
 	);
