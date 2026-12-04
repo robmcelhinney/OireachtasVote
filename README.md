@@ -8,11 +8,9 @@ Live site: [https://robmcelhinney.github.io/OireachtasVote/](https://robmcelhinn
 
 - Browse current and historic Dail sessions.
 - Filter and sort TD voting records in a modern data table.
-- Browse current Seanad voting records by senator, party and panel. Participation is the share of recorded votes taken during a senator's membership, not a measure of attendance or other parliamentary work.
+- Browse current and historic Seanad voting records (22nd–26th Seanads where data is available) by senator, party and panel. Participation is the share of recorded votes taken during a senator's membership, not a measure of attendance or other parliamentary work. Historic divisions with incomplete or inconsistent voter records are excluded and counted on the session page.
 - Switch between `Input` and `Slider` range filtering for `Percent` and `Votes`.
-- Explore constituencies on an SVG map of Ireland.
-- Click `Dublin` to open the Dublin-specific inset map for finer constituency selection.
-- Compare constituencies on the attendance map, ranked by average TD voting participation (excluding the Ceann Comhairle). The available map covers the 33rd Dáil only.
+- Explore the 33rd Dáil's constituencies on the voting participation map, ranked by average TD participation (excluding the Ceann Comhairle). Hover or focus on a constituency to preview its TDs, or select it for their records. Seanad panels, universities and nominations are not geographic constituencies; explore their participation ranking and senators instead.
 
 ## Data Source
 
@@ -34,6 +32,7 @@ The Python scripts generate static JSON used by the frontend, so no backend data
 - `src/info.json`, `src/members.json`: current Dail snapshot used by the homepage.
 - `src/data/*info.json`, `src/data/*members.json`: historical Dail session data.
 - `src/seanad/info.json`, `src/seanad/members.json`: current Seanad snapshot.
+- `src/seanad/history/`: available historical Seanad snapshots.
 - `src/constituencies/33.json`: constituency SVG paths (includes Dublin detail map geometry).
 - `python/OireachtasVoting.py`: current-session data builder.
 - `python/OireachtasSeanad.py`: current Seanad data builder.
@@ -79,6 +78,8 @@ python3 python/OireachtasVoting.py
 python3 python/OireachtasSeanad.py
 python3 python/OireachtasVotingHistory.py
 ```
+
+To refresh historic Seanad snapshots, run `python3 python/OireachtasSeanad.py --history`, or use `--term 26` for a single term. The command reports terms without usable voting data as unavailable.
 
 Then run a fresh build:
 

@@ -1,0 +1,76 @@
+{
+    "seanad": 24,
+    "dailStartDate": "2011-05-25",
+    "dailEndDate": "2016-04-24",
+    "totalVotes": 1081,
+    "dateCreated": "04/12/2026 19:01:38",
+    "parties": [
+        {
+            "value": "Fianna_Fáil",
+            "label": "Fianna Fáil"
+        },
+        {
+            "value": "Fine_Gael",
+            "label": "Fine Gael"
+        },
+        {
+            "value": "Independent",
+            "label": "Independent"
+        },
+        {
+            "value": "Labour_Party",
+            "label": "Labour Party"
+        },
+        {
+            "value": "Sinn_Féin",
+            "label": "Sinn Féin"
+        }
+    ],
+    "partyAverages": {
+        "Independent": 51.27,
+        "Fianna Fáil": 63.16,
+        "Sinn Féin": 67.53,
+        "Labour Party": 71.86,
+        "Fine Gael": 75.94
+    },
+    "partyMedian": {
+        "Independent": 53.28,
+        "Fianna Fáil": 63.23,
+        "Sinn Féin": 69.47,
+        "Labour Party": 75.21,
+        "Fine Gael": 82.7
+    },
+    "excludedDivisions": [
+        {
+            "uri": "https://data.oireachtas.ie/ie/oireachtas/division/house/seanad/24/2012-07-12/vote_5",
+            "reason": "nilVotes: tally 16 but 15 named voters"
+        },
+        {
+            "uri": "https://data.oireachtas.ie/ie/oireachtas/division/house/seanad/24/2011-12-15/vote_3",
+            "reason": "nilVotes: tally 15 but 14 named voters"
+        },
+        {
+            "uri": "https://data.oireachtas.ie/ie/oireachtas/division/house/seanad/24/2011-09-21/vote_2",
+            "reason": "nilVotes: tally 28 but 27 named voters"
+        }
+    ],
+    "duplicateVoters": [
+        {
+            "uri": "https://data.oireachtas.ie/ie/oireachtas/division/house/seanad/24/2015-05-26/vote_1",
+            "member_id": "Terry-Leyden.D.1977-07-05"
+        },
+        {
+            "uri": "https://data.oireachtas.ie/ie/oireachtas/division/house/seanad/24/2015-05-26/vote_1",
+            "member_id": "Feargal-Quinn.S.1993-02-17"
+        },
+        {
+            "uri": "https://data.oireachtas.ie/ie/oireachtas/division/house/seanad/24/2014-01-28/vote_1",
+            "member_id": "Michael-Mullins.S.2011-05-25"
+        },
+        {
+            "uri": "https://data.oireachtas.ie/ie/oireachtas/division/house/seanad/24/2012-12-20/vote_10",
+            "member_id": "David-PB-Norris.S.1987-04-25"
+        }
+    ],
+    "incompleteMembers": []
+}

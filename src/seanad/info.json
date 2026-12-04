@@ -3,7 +3,7 @@
     "dailStartDate": "2025-01-29",
     "dailEndDate": "2099-01-01",
     "totalVotes": 234,
-    "dateCreated": "04/12/2026 18:51:45",
+    "dateCreated": "04/12/2026 21:01:57",
     "parties": [
         {
             "value": "Aontú",
@@ -57,5 +57,8 @@
         "Social Democrats": 79.06,
         "Fine Gael": 82.27,
         "Aontú": 83.76
-    }
+    },
+    "excludedDivisions": [],
+    "duplicateVoters": [],
+    "incompleteMembers": []
 }

@@ -1,20 +1,18 @@
 import React, { Suspense, lazy } from "react";
 import {HashRouter as Router, Route, Switch} from 'react-router-dom'
-import {DailContextProvider} from "../DailContext";
 import SiteHeader from "./SiteHeader";
 import Footer from "./Footer";
 
 const MainPage = lazy(() => import("./MainPage"));
 const FilterSession = lazy(() => import("./FilterSession"));
 const SessionSelection = lazy(() => import("./SessionSelection"));
-const Map = lazy(() => import("./Map"));
 const AttendanceMap = lazy(() => import("./AttendanceMap"));
 const SeanadPage = lazy(() => import("./SeanadPage"));
+const SeanadPanelView = lazy(() => import("./SeanadPanelView"));
 
 class App extends React.Component {
 	render() {
 		return (
-			<DailContextProvider>
 				<Suspense fallback={<div className={"maincontent container"}>Ag lódáil...</div>}>
 					<div className="appShell">
 						<Router basename='/'>
@@ -24,9 +22,10 @@ class App extends React.Component {
 									<Route path="/" exact component={MainPage}/>
 									<Route path="/session/:id" component={FilterSession}/>
 									<Route path="/session/" component={FilterSession}/>
-									<Route path="/map" component={Map}/>
+									<Route path="/attendance/seanad" exact component={SeanadPanelView}/>
 									<Route path="/attendance" component={AttendanceMap}/>
-									<Route path="/seanad" component={SeanadPage}/>
+									<Route path="/seanad/:id" exact component={SeanadPage}/>
+									<Route path="/seanad" exact component={SeanadPage}/>
 									<Route path="*" component={SessionSelection} status={404} />
 								</Switch>
 							</main>
@@ -34,7 +33,6 @@ class App extends React.Component {
 						</Router>
 					</div>
 				</Suspense>
-			</DailContextProvider>
 		)
 	}
 }

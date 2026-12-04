@@ -1,0 +1,84 @@
+{
+    "seanad": 23,
+    "dailStartDate": "2007-07-23",
+    "dailEndDate": "2011-04-25",
+    "totalVotes": 605,
+    "dateCreated": "04/12/2026 19:01:38",
+    "parties": [
+        {
+            "value": "Fianna_Fáil",
+            "label": "Fianna Fáil"
+        },
+        {
+            "value": "Fine_Gael",
+            "label": "Fine Gael"
+        },
+        {
+            "value": "Green_Party",
+            "label": "Green Party"
+        },
+        {
+            "value": "Independent",
+            "label": "Independent"
+        },
+        {
+            "value": "Labour_Party",
+            "label": "Labour Party"
+        },
+        {
+            "value": "Progressive_Democrats",
+            "label": "Progressive Democrats"
+        },
+        {
+            "value": "Sinn_Féin",
+            "label": "Sinn Féin"
+        }
+    ],
+    "partyAverages": {
+        "Sinn Féin": 46.61,
+        "Labour Party": 50.39,
+        "Independent": 59.62,
+        "Fine Gael": 80.22,
+        "Progressive Democrats": 80.25,
+        "Fianna Fáil": 81.29,
+        "Green Party": 82.56
+    },
+    "partyMedian": {
+        "Sinn Féin": 46.61,
+        "Labour Party": 52.98,
+        "Independent": 67.27,
+        "Progressive Democrats": 80.25,
+        "Fine Gael": 82.31,
+        "Fianna Fáil": 90.25,
+        "Green Party": 91.64
+    },
+    "excludedDivisions": [
+        {
+            "uri": "https://data.oireachtas.ie/ie/oireachtas/division/house/seanad/23/2010-10-13/vote_1",
+            "reason": "taVotes: tally 20 but 19 named voters"
+        }
+    ],
+    "duplicateVoters": [
+        {
+            "uri": "https://data.oireachtas.ie/ie/oireachtas/division/house/seanad/23/2010-07-13/vote_1",
+            "member_id": "Martin-Brady.D.1997-06-26"
+        },
+        {
+            "uri": "https://data.oireachtas.ie/ie/oireachtas/division/house/seanad/23/2010-06-22/vote_2",
+            "member_id": "Geraldine-Feeney.S.2002-09-12"
+        },
+        {
+            "uri": "https://data.oireachtas.ie/ie/oireachtas/division/house/seanad/23/2010-02-25/vote_1",
+            "member_id": "Dominic-Hannigan.S.2007-07-23"
+        },
+        {
+            "uri": "https://data.oireachtas.ie/ie/oireachtas/division/house/seanad/23/2009-07-14/vote_8",
+            "member_id": "Diarmuid-Wilson.S.2002-09-12"
+        },
+        {
+            "uri": "https://data.oireachtas.ie/ie/oireachtas/division/house/seanad/23/2008-02-20/vote_2",
+            "member_id": "Paul-Coghlan.S.1997-09-17"
+        }
+    ],
+    "incompleteMembers": []
+}

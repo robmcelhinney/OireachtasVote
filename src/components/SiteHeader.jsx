@@ -28,10 +28,10 @@ const SiteHeader = () => {
           Oireachtas Vote
         </Link>
         <nav className="siteNav" aria-label="Primary">
+          <Link to="/">Dáil</Link>
           <Link to="/seanad">Seanad</Link>
           <Link to="/session/">Historic</Link>
-          <Link to="/map">Map View</Link>
-          <Link to="/attendance">Attendance Map</Link>
+          <Link to="/attendance">Voting Participation</Link>
           <a
             className="githubIconLink"
             href="https://github.com/robmcelhinney/OireachtasVote"
