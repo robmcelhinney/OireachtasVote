@@ -11,6 +11,7 @@ Live site: [https://robmcelhinney.github.io/OireachtasVote/](https://robmcelhinn
 - Switch between `Input` and `Slider` range filtering for `Percent` and `Votes`.
 - Explore constituencies on an SVG map of Ireland.
 - Click `Dublin` to open the Dublin-specific inset map for finer constituency selection.
+- Compare constituencies on the attendance map, ranked by average TD voting participation (excluding the Ceann Comhairle). The available map covers the 33rd Dáil only.
 
 ## Data Source
 
