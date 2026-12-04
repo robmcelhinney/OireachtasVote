@@ -30,6 +30,7 @@ const SiteHeader = () => {
         <nav className="siteNav" aria-label="Primary">
           <Link to="/session/">Historic</Link>
           <Link to="/map">Map View</Link>
+          <Link to="/attendance">Attendance Map</Link>
           <a
             className="githubIconLink"
             href="https://github.com/robmcelhinney/OireachtasVote"

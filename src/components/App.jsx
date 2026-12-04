@@ -8,6 +8,7 @@ const MainPage = lazy(() => import("./MainPage"));
 const FilterSession = lazy(() => import("./FilterSession"));
 const SessionSelection = lazy(() => import("./SessionSelection"));
 const Map = lazy(() => import("./Map"));
+const AttendanceMap = lazy(() => import("./AttendanceMap"));
 
 class App extends React.Component {
 	render() {
@@ -23,6 +24,7 @@ class App extends React.Component {
 									<Route path="/session/:id" component={FilterSession}/>
 									<Route path="/session/" component={FilterSession}/>
 									<Route path="/map" component={Map}/>
+									<Route path="/attendance" component={AttendanceMap}/>
 									<Route path="*" component={SessionSelection} status={404} />
 								</Switch>
 							</main>

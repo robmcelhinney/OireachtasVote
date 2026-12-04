@@ -791,6 +791,76 @@ p {
     color: var(--primary) !important;
 }
 
+.attendanceLayout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 0.7fr);
+    gap: 24px;
+}
+
+.attendanceMap {
+    width: 100%;
+    max-height: 760px;
+}
+
+.attendanceMap path[role="button"] {
+    cursor: pointer;
+}
+
+.attendanceMap path:focus {
+    outline: none;
+    stroke: #ed6a19;
+    stroke-width: 3px;
+}
+
+.attendanceLegend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+}
+
+.attendanceLegend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.attendanceLegend i {
+    width: 16px;
+    height: 16px;
+    border: 1px solid #555;
+}
+
+.attendanceNoData {
+    background: #c7c7c7;
+}
+
+.attendanceRanking table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.attendanceRanking th, .attendanceRanking td {
+    border-bottom: 1px solid var(--border);
+    padding: 7px;
+}
+
+.attendanceRanking button {
+    border: 0;
+    padding: 0;
+    background: none;
+    color: var(--primary);
+    font: inherit;
+    cursor: pointer;
+    text-align: left;
+}
+
+@media (max-width: 760px) {
+    .attendanceLayout {
+        grid-template-columns: 1fr;
+    }
+}
+
 /* Responsive */
 @media (min-width: 768px) {
     .container {
