@@ -28,6 +28,7 @@ const SiteHeader = () => {
           Oireachtas Vote
         </Link>
         <nav className="siteNav" aria-label="Primary">
+          <Link to="/seanad">Seanad</Link>
           <Link to="/session/">Historic</Link>
           <Link to="/map">Map View</Link>
           <Link to="/attendance">Attendance Map</Link>

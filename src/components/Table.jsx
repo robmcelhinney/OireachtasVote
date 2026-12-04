@@ -101,7 +101,7 @@ const NameText = ({ value, tooltip, children }) => {
   );
 };
 
-const Table = ({ members, info }) => {
+const Table = ({ members, info, house = "dail" }) => {
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
   const [showFilters, setShowFilters] = useState(window.innerWidth > 768);
   const [sortBy, setSortBy] = useState({ key: "percentVotes", dir: "asc" });
@@ -130,7 +130,7 @@ const Table = ({ members, info }) => {
     setShowFilters(!isMobile);
   }, [isMobile]);
 
-  const getVoteTooltip = useCallback((totalVotes) => `TD available for ${totalVotes} votes.`, []);
+  const getVoteTooltip = useCallback((totalVotes) => `${house === "seanad" ? "Senator" : "TD"} available for ${totalVotes} votes.`, [house]);
 
   const partyOptions = useMemo(() => {
     const fromInfo = (info.parties || []).map((party) => ({ label: party.label, value: party.label }));
@@ -222,10 +222,11 @@ const Table = ({ members, info }) => {
   };
 
   const renderVoteMarker = (member) =>
-    member.total_votes === null ? null : <NameMarker symbol="†" title={getVoteTooltip(member.total_votes)} />;
+    member.total_votes === null || (house === "seanad" && member.total_votes >= info.totalVotes)
+      ? null : <NameMarker symbol="†" title={getVoteTooltip(member.total_votes)} />;
 
   const renderCeannMarker = (member) =>
-    member.ceannComhairle || member.party === "Ceann Comhairle" ? <NameMarker symbol="*" title="Ceann Comhairle" /> : null;
+    house !== "seanad" && (member.ceannComhairle || member.party === "Ceann Comhairle") ? <NameMarker symbol="*" title="Ceann Comhairle" /> : null;
 
   const headers = isMobile
     ? [
@@ -238,7 +239,7 @@ const Table = ({ members, info }) => {
         { key: "firstName", label: "First Name", sortable: true },
         { key: "lastName", label: "Last Name", sortable: true },
         { key: "party", label: "Party", sortable: true },
-        { key: "constituency", label: "Constituency", sortable: true },
+        { key: "constituency", label: house === "seanad" ? "Panel" : "Constituency", sortable: true },
         { key: "percentVotes", label: "Percent", sortable: true },
         { key: "votes", label: "Votes", sortable: true },
       ];
@@ -373,14 +374,14 @@ const Table = ({ members, info }) => {
                     </NameText>
                   </td>
                   <td>{member.party}</td>
-                  <td>{member.percentVotes}%</td>
+                  <td>{house === "seanad" && member.total_votes === 0 ? "N/A" : `${member.percentVotes}%`}</td>
                 </>
               ) : (
                 <>
                   <td className="stickyCol">
                     <a href={`https://www.oireachtas.ie/en/members/member/${member.member_id}`}>
                       <img
-                        alt="td"
+                        alt={house === "seanad" ? "senator" : "td"}
                         className="member__avatar"
                         src={`https://data.oireachtas.ie/ie/oireachtas/member/id/${member.member_id}/image/thumb`}
                         onError={(event) => {
@@ -401,7 +402,7 @@ const Table = ({ members, info }) => {
                   </td>
                   <td>{member.party}</td>
                   <td>{member.constituency}</td>
-                  <td>{member.percentVotes}%</td>
+                  <td>{house === "seanad" && member.total_votes === 0 ? "N/A" : `${member.percentVotes}%`}</td>
                   <td>{member.votes}</td>
                 </>
               )}

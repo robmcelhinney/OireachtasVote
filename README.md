@@ -1,6 +1,6 @@
 # Oireachtas Vote
 
-Interactive voting dashboard for TDs in Dail Eireann, built as a static React + Vite app and deployed to GitHub Pages.
+Interactive voting dashboard for TDs in Dáil Éireann and senators in Seanad Éireann, built as a static React + Vite app and deployed to GitHub Pages.
 
 Live site: [https://robmcelhinney.github.io/OireachtasVote/](https://robmcelhinney.github.io/OireachtasVote/)
 
@@ -8,6 +8,7 @@ Live site: [https://robmcelhinney.github.io/OireachtasVote/](https://robmcelhinn
 
 - Browse current and historic Dail sessions.
 - Filter and sort TD voting records in a modern data table.
+- Browse current Seanad voting records by senator, party and panel. Participation is the share of recorded votes taken during a senator's membership, not a measure of attendance or other parliamentary work.
 - Switch between `Input` and `Slider` range filtering for `Percent` and `Votes`.
 - Explore constituencies on an SVG map of Ireland.
 - Click `Dublin` to open the Dublin-specific inset map for finer constituency selection.
@@ -32,8 +33,10 @@ The Python scripts generate static JSON used by the frontend, so no backend data
 
 - `src/info.json`, `src/members.json`: current Dail snapshot used by the homepage.
 - `src/data/*info.json`, `src/data/*members.json`: historical Dail session data.
+- `src/seanad/info.json`, `src/seanad/members.json`: current Seanad snapshot.
 - `src/constituencies/33.json`: constituency SVG paths (includes Dublin detail map geometry).
 - `python/OireachtasVoting.py`: current-session data builder.
+- `python/OireachtasSeanad.py`: current Seanad data builder.
 - `python/OireachtasVotingHistory.py`: historical data builder.
 
 ## Getting Started
@@ -73,6 +76,7 @@ Generate/update JSON from the Oireachtas API:
 
 ```bash
 python3 python/OireachtasVoting.py
+python3 python/OireachtasSeanad.py
 python3 python/OireachtasVotingHistory.py
 ```
 

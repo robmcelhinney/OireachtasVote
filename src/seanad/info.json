@@ -1,0 +1,61 @@
+{
+    "seanad": 27,
+    "dailStartDate": "2025-01-29",
+    "dailEndDate": "2099-01-01",
+    "totalVotes": 234,
+    "dateCreated": "04/12/2026 18:51:45",
+    "parties": [
+        {
+            "value": "Aontú",
+            "label": "Aontú"
+        },
+        {
+            "value": "Fianna_Fáil",
+            "label": "Fianna Fáil"
+        },
+        {
+            "value": "Fine_Gael",
+            "label": "Fine Gael"
+        },
+        {
+            "value": "Green_Party",
+            "label": "Green Party"
+        },
+        {
+            "value": "Independent",
+            "label": "Independent"
+        },
+        {
+            "value": "Labour_Party",
+            "label": "Labour Party"
+        },
+        {
+            "value": "Sinn_Féin",
+            "label": "Sinn Féin"
+        },
+        {
+            "value": "Social_Democrats",
+            "label": "Social Democrats"
+        }
+    ],
+    "partyAverages": {
+        "Independent": 49.01,
+        "Green Party": 60.68,
+        "Sinn Féin": 71.16,
+        "Fianna Fáil": 74.15,
+        "Fine Gael": 76.77,
+        "Labour Party": 77.14,
+        "Social Democrats": 79.06,
+        "Aontú": 83.76
+    },
+    "partyMedian": {
+        "Independent": 47.44,
+        "Green Party": 60.68,
+        "Sinn Féin": 70.94,
+        "Fianna Fáil": 75.64,
+        "Labour Party": 77.14,
+        "Social Democrats": 79.06,
+        "Fine Gael": 82.27,
+        "Aontú": 83.76
+    }
+}
