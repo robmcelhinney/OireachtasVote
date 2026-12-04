@@ -5,6 +5,7 @@ import info from "../seanad/info.json";
 import members from "../seanad/members.json";
 import Table from "./Table";
 import Info from "./Info";
+import DataQuality from "./DataQuality";
 
 const historicInfo = import.meta.glob("../seanad/history/*info.json", { eager: true, import: "default" });
 const historicMembers = import.meta.glob("../seanad/history/*members.json", { eager: true, import: "default" });
@@ -49,14 +50,13 @@ const SeanadPage = ({ match }) => {
       </h3>
       <p className="sessionStat">Data source: <a href="https://data.oireachtas.ie/">data.oireachtas.ie</a></p>
       <p className="sessionStat">Total votes during session: <strong>{sessionInfo.totalVotes}</strong></p>
-      {sessionInfo.excludedDivisions && sessionInfo.excludedDivisions.length > 0 && <p>Data incomplete: {sessionInfo.excludedDivisions.length} divisions were excluded because the published voter records could not be reliably attributed. The totals and percentages cover only the remaining divisions.</p>}
+      <DataQuality info={sessionInfo} members={sessionMembers} house="seanad" />
       {sessionInfo.totalVotes === 0 && <p>No reliably attributable votes are available for this session.</p>}
       <p>Participation is the percentage of recorded votes in which a senator voted, out of the votes available during their membership. It is not a measure of attendance or other parliamentary work. Votes during a senator’s recorded term as Cathaoirleach are excluded unless they voted; temporary chairs cannot be identified in the data.</p>
     </div>
     <Table key={session || "current"} members={sessionMembers} info={sessionInfo} house="seanad" />
     <p>A dagger (†) marks a senator with fewer eligible votes than the session total, including because of a partial term or time as Cathaoirleach. Hover over the symbol for their eligible vote count. N/A means there were no eligible votes.</p>
     <Info info={sessionInfo} includeZeroVotes />
-    <p><span className="should_be">*should be*</span> Accurate as of {sessionInfo.dateCreated}</p>
   </div>
   );
 };
