@@ -10,7 +10,7 @@ Live site: [https://robmcelhinney.github.io/OireachtasVote/](https://robmcelhinn
 - Filter and sort TD voting records in a modern data table.
 - Browse current and historic Seanad voting records (22nd–26th Seanads where data is available) by senator, party and panel. Participation is the share of recorded votes taken during a senator's membership, not a measure of attendance or other parliamentary work. Historic divisions with incomplete or inconsistent voter records are excluded and counted on the session page.
 - Switch between `Input` and `Slider` range filtering for `Percent` and `Votes`.
-- Explore the 33rd Dáil's constituencies on the voting participation map, ranked by average TD participation (excluding the Ceann Comhairle). Hover or focus on a constituency to preview its TDs, or select it for their records. Seanad panels, universities and nominations are not geographic constituencies; explore their participation ranking and senators instead.
+- Explore the 34th and 33rd Dáil constituencies on the voting participation map, ranked by average TD participation (excluding the Ceann Comhairle). The current Dáil is selected by default. Hover or focus on a constituency to preview its TDs, or select it for their records. Seanad panels, universities and nominations are not geographic constituencies; explore their participation ranking and senators instead.
 
 ## Data Source
 
@@ -19,6 +19,14 @@ Data is collected from the official Oireachtas Open Data API:
 - [https://data.oireachtas.ie/](https://data.oireachtas.ie/)
 
 The Python scripts generate static JSON used by the frontend, so no backend database is required.
+
+### Constituency boundaries
+
+The 34th Dáil map uses [Tailte Éireann's 2023 constituency boundaries](https://www.arcgis.com/home/item.html?id=a37ad6a3a6ff47e4a5a0ff313b418448), corresponding to the Electoral (Amendment) Act 2023 and used from the 2024 general election. © Tailte Éireann, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The source geometry has been generalised to a 30-metre tolerance, projected to SVG, and shown with an enlarged Dublin detail; these adaptations are for visual reference only, not legal boundary determination. Offshore islands and small details may be simplified. The legacy 33rd Dáil map is a separate historical dataset and must not be used for current boundaries.
+
+The empty Northern Ireland outline uses [geoBoundaries' simplified 2021 GBR ADM1 data](https://www.geoboundaries.org/api/current/gbOpen/GBR/ADM1/), sourced from Eurostat, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). It is projected and scaled to match the Dáil map. Regenerate it with `python3 python/convert_northern_ireland.py` (requires `pyproj`).
+
+To regenerate the 34th Dáil geometry, run `python3 python/convert_constituencies_34.py` with network access. The script queries the Tailte Éireann feature service and writes `src/constituencies/34.json`.
 
 ## Tech Stack
 
@@ -33,7 +41,7 @@ The Python scripts generate static JSON used by the frontend, so no backend data
 - `src/data/*info.json`, `src/data/*members.json`: historical Dail session data.
 - `src/seanad/info.json`, `src/seanad/members.json`: current Seanad snapshot.
 - `src/seanad/history/`: available historical Seanad snapshots.
-- `src/constituencies/33.json`: constituency SVG paths (includes Dublin detail map geometry).
+- `src/constituencies/33.json`, `src/constituencies/34.json`: historical and current constituency SVG paths.
 - `python/OireachtasVoting.py`: current-session data builder.
 - `python/OireachtasSeanad.py`: current Seanad data builder.
 - `python/OireachtasVotingHistory.py`: historical data builder.
