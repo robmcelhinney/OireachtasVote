@@ -291,13 +291,13 @@ h3.noMatch {
     font-weight: bold;
 }
 
-.dataQuality ul {
+.dataQuality ul, ul.dataInformationList {
     display: block;
     margin: 8px 0;
     padding-left: 20px;
 }
 
-.dataQuality li {
+.dataQuality li, .dataInformationList li {
     display: list-item;
     width: auto;
     margin-bottom: 8px;

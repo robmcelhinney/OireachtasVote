@@ -9,7 +9,7 @@ Live site: [https://robmcelhinney.github.io/OireachtasVote/](https://robmcelhinn
 - Browse current and historic Dail sessions.
 - Filter and sort TD voting records in a modern data table.
 - Browse current and historic Seanad voting records (22nd–26th Seanads where data is available) by senator, party and panel. Participation is the share of recorded votes taken during a senator's membership, not a measure of attendance or other parliamentary work. Historic divisions with incomplete or inconsistent voter records are excluded and counted on the session page.
-- Review each snapshot's creation date and available data-quality details, including excluded divisions, incomplete member fields and duplicate voter records. Missing quality metadata does not establish that a snapshot is complete.
+- Review snapshot dates and any recorded data-quality issues on voting-record pages. The Data information page explains participation, checks and limitations.
 - Switch between `Input` and `Slider` range filtering for `Percent` and `Votes`.
 - Explore the 33rd Dáil's constituencies on the voting participation map, ranked by average TD participation (excluding the Ceann Comhairle). Hover or focus on a constituency to preview its TDs, or select it for their records. Seanad panels, universities and nominations are not geographic constituencies; explore their participation ranking and senators instead.
 
