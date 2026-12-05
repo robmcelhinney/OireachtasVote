@@ -1,6 +1,6 @@
 import React from "react";
 import ordinal from "ordinal";
-import { Link } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import info from "../seanad/info.json";
 import members from "../seanad/members.json";
 import Table from "./Table";
@@ -26,8 +26,8 @@ const formatDate = (dateString) => {
   return Number.isNaN(date.getTime()) ? dateString : date.toLocaleDateString("en-IE");
 };
 
-const SeanadPage = ({ match }) => {
-  const session = match.params.id;
+const SeanadPage = () => {
+  const { id: session } = useParams();
   const data = session === undefined ? { info, members } : historicSeanadSessions[session];
 
   if (!data) {

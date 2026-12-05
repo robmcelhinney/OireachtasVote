@@ -1,5 +1,5 @@
 import React, { Suspense, lazy } from "react";
-import {HashRouter as Router, Route, Switch} from 'react-router-dom'
+import {HashRouter as Router, Route, Routes} from 'react-router-dom'
 import SiteHeader from "./SiteHeader";
 import Footer from "./Footer";
 
@@ -19,17 +19,17 @@ class App extends React.Component {
 						<Router basename='/'>
 							<SiteHeader />
 							<main className="appMain">
-								<Switch>
-									<Route path="/" exact component={MainPage}/>
-									<Route path="/session/:id" component={FilterSession}/>
-									<Route path="/session/" component={FilterSession}/>
-									<Route path="/attendance/seanad" exact component={SeanadPanelView}/>
-									<Route path="/attendance" component={AttendanceMap}/>
-									<Route path="/seanad/:id" exact component={SeanadPage}/>
-									<Route path="/seanad" exact component={SeanadPage}/>
-									<Route path="/data-information" exact component={DataInformation}/>
-									<Route path="*" component={SessionSelection} status={404} />
-								</Switch>
+								<Routes>
+									<Route path="/" element={<MainPage />}/>
+									<Route path="/session/:id/*" element={<FilterSession />}/>
+									<Route path="/session/*" element={<FilterSession />}/>
+									<Route path="/attendance/seanad" element={<SeanadPanelView />}/>
+									<Route path="/attendance/*" element={<AttendanceMap />}/>
+									<Route path="/seanad/:id" element={<SeanadPage />}/>
+									<Route path="/seanad" element={<SeanadPage />}/>
+									<Route path="/data-information" element={<DataInformation />}/>
+									<Route path="*" element={<SessionSelection />} />
+								</Routes>
 							</main>
 							<Footer />
 						</Router>

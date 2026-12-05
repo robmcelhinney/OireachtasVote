@@ -1,29 +1,10 @@
 import React, {useEffect, useState} from 'react';
-import { makeStyles } from '@material-ui/core/styles';
-import Card from '@material-ui/core/Card';
-import CardContent from '@material-ui/core/CardContent';
-import Typography from '@material-ui/core/Typography';
+import Card from '@mui/material/Card';
+import CardContent from '@mui/material/CardContent';
+import Typography from '@mui/material/Typography';
 import PartyValueList from "./PartyValueList";
 
 
-const useStyles = makeStyles({
-	card: {
-		minWidth: 275,
-		marginTop: 20,
-		color: 'var(--text-soft)',
-		backgroundColor: 'var(--surface)',
-		border: '1px solid var(--border)',
-	},
-	cardTop: {
-		backgroundColor: 'var(--surface-soft)',
-		boxShadow: 'inset 0 -1px 0 var(--border)',
-	},
-	cardHeader: {
-		font: 'normal normal normal 1.5em/1em \'QuicksandBold\'',
-		fontDisplay: 'swap',
-		color: 'var(--text)'
-	}
-});
 
 const Info = ({info, includeZeroVotes = false}) => {
 	const [medians, setMedians] = useState(
@@ -42,13 +23,11 @@ const Info = ({info, includeZeroVotes = false}) => {
 		}
 	}, [info]);
 
-	const classes = useStyles();
-
 	return (
-		<Card className={classes.card}>
-			<CardContent className={classes.cardTop}>
+		<Card className="infoCard">
+			<CardContent className="infoCardTop">
 				<Typography variant="h5" component="h2"
-							className={classes.cardHeader}>
+							className="infoCardHeader">
 					Party Voting Medians*
 				</Typography>
 			</CardContent>
@@ -56,9 +35,9 @@ const Info = ({info, includeZeroVotes = false}) => {
 				<PartyValueList dict={medians}/>
 			</CardContent>
 
-			<CardContent className={classes.cardTop}>
+			<CardContent className="infoCardTop">
 				<Typography variant="h5" component="h2"
-							className={classes.cardHeader}>
+							className="infoCardHeader">
 					Party Voting Averages*
 				</Typography>
 			</CardContent>

@@ -1,7 +1,7 @@
 import React from 'react';
-import FormControlLabel from '@material-ui/core/FormControlLabel';
-import Checkbox from '@material-ui/core/Checkbox';
-import FormGroup from '@material-ui/core/FormGroup';
+import FormControlLabel from '@mui/material/FormControlLabel';
+import Checkbox from '@mui/material/Checkbox';
+import FormGroup from '@mui/material/FormGroup';
 import Table from './Table';
 import Info from "./Info";
 import DataQuality from "./DataQuality";
@@ -21,7 +21,6 @@ class MainPage extends React.Component {
 
 	constructor(props) {
 		super(props);
-		let dail_session = props.session;
 		document.title = "Oireachtas Vote"
 		this._isMounted = false;
 		this._loadSeq = 0;
@@ -33,7 +32,6 @@ class MainPage extends React.Component {
 			data: null,
 			members: null
 		};
-		this.loadData(dail_session);
 	}
 
 	loadData = async (session) => {
@@ -53,6 +51,7 @@ class MainPage extends React.Component {
 
 	componentDidMount() {
 		this._isMounted = true;
+		this.loadData(this.props.session);
 	}
 
 	componentDidUpdate(prevProps) {

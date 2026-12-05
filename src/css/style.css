@@ -887,6 +887,25 @@ p {
     margin-top: 18px;
 }
 
+.MuiCard-root.infoCard {
+    min-width: 275px;
+    margin-top: 20px;
+    color: var(--text-soft);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+}
+
+.MuiCardContent-root.infoCardTop {
+    background-color: var(--surface-soft);
+    box-shadow: inset 0 -1px 0 var(--border);
+}
+
+.MuiTypography-root.infoCardHeader {
+    font: normal normal normal 1.5em/1em 'QuicksandBold';
+    font-display: swap;
+    color: var(--text);
+}
+
 .MuiCardContent-root {
     padding: 14px 16px !important;
 }
@@ -904,7 +923,8 @@ p {
     font-size: 0.95rem;
 }
 
-.MuiCheckbox-colorSecondary.Mui-checked {
+.MuiCheckbox-colorSecondary.Mui-checked,
+.MuiCheckbox-colorPrimary.Mui-checked {
     color: var(--primary) !important;
 }
 

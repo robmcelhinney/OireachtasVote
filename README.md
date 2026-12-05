@@ -33,9 +33,9 @@ To regenerate the 34th Dáil geometry, run `python3 python/convert_constituencie
 
 ## Tech Stack
 
-- React
-- React Router
-- Vite
+- React 19 and React Router 7
+- Material UI 9 and Emotion
+- Vite 8
 - GitHub Pages (static deploy)
 
 ## Project Structure
@@ -50,6 +50,8 @@ To regenerate the 34th Dáil geometry, run `python3 python/convert_constituencie
 - `python/OireachtasVotingHistory.py`: historical data builder.
 
 ## Getting Started
+
+Node.js 20.19+ or 22.12+ is required (Node.js 21 is not supported by Vite 8).
 
 ```bash
 git clone git@github.com:robmcelhinney/OireachtasVote.git
