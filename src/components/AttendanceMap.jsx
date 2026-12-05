@@ -41,6 +41,10 @@ const AttendanceMap = () => {
   const hoveredResult = byConstituency.get(hovered);
   const hoveredMembers = hovered ? members.filter((member) => normalize(member.constituency) === hovered) : [];
   document.title = "Constituency voting participation - Oireachtas Vote";
+  const selectConstituency = (result) => {
+    setSelected(result.key);
+    if (!isDublin({ id: result.name })) setShowDublin(false);
+  };
   const paths = (items) => items.map((constituency) => {
     const key = normalize(constituency.id);
     const result = byConstituency.get(key);
@@ -54,8 +58,8 @@ const AttendanceMap = () => {
       onMouseLeave={result ? () => setHovered("") : undefined}
       onFocus={result ? () => setHovered(key) : undefined}
       onBlur={result ? () => setHovered("") : undefined}
-      onClick={result ? () => setSelected(key) : undefined}
-      onKeyDown={result ? (event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setSelected(key); } } : undefined}>
+      onClick={result ? () => selectConstituency(result) : undefined}
+      onKeyDown={result ? (event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); selectConstituency(result); } } : undefined}>
       <title>{result ? `${result.name}: ${result.average.toFixed(1)}%` : `${constituency.id}: no data`}</title>
     </path>;
   });
@@ -112,7 +116,7 @@ const AttendanceMap = () => {
           <table>
             <thead><tr><th scope="col">Rank</th><th scope="col">Constituency</th><th scope="col">Average</th></tr></thead>
             <tbody>{results.map((result, index) => <tr key={result.key}>
-              <td>{index + 1}</td><td><button type="button" onClick={() => setSelected(result.key)}>{result.name}</button></td><td>{result.average.toFixed(1)}%</td>
+              <td>{index + 1}</td><td><button type="button" onClick={() => selectConstituency(result)}>{result.name}</button></td><td>{result.average.toFixed(1)}%</td>
             </tr>)}</tbody>
           </table>
         </div>
