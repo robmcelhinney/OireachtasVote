@@ -825,6 +825,16 @@ p {
     cursor: pointer;
 }
 
+.attendanceMap g[role="button"] {
+    cursor: pointer;
+}
+
+.attendanceMap g[role="button"]:focus {
+    outline: none;
+    stroke: #ed6a19;
+    stroke-width: 2px;
+}
+
 .attendanceMap path:focus {
     outline: none;
     stroke: #ed6a19;

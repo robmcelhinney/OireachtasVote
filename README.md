@@ -24,6 +24,8 @@ The Python scripts generate static JSON used by the frontend, so no backend data
 
 The 34th Dáil map uses [Tailte Éireann's 2023 constituency boundaries](https://www.arcgis.com/home/item.html?id=a37ad6a3a6ff47e4a5a0ff313b418448), corresponding to the Electoral (Amendment) Act 2023 and used from the 2024 general election. © Tailte Éireann, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The source geometry has been generalised to a 30-metre tolerance, projected to SVG, and shown with an enlarged Dublin detail; these adaptations are for visual reference only, not legal boundary determination. Offshore islands and small details may be simplified. The legacy 33rd Dáil map is a separate historical dataset and must not be used for current boundaries.
 
+The empty Northern Ireland outline uses [geoBoundaries' simplified 2021 GBR ADM1 data](https://www.geoboundaries.org/api/current/gbOpen/GBR/ADM1/), sourced from Eurostat, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). It is projected and scaled to match the Dáil map. Regenerate it with `python3 python/convert_northern_ireland.py` (requires `pyproj`).
+
 To regenerate the 34th Dáil geometry, run `python3 python/convert_constituencies_34.py` with network access. The script queries the Tailte Éireann feature service and writes `src/constituencies/34.json`.
 
 ## Tech Stack
