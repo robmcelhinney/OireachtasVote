@@ -137,6 +137,10 @@ body {
     letter-spacing: 0.01em;
 }
 
+.mobileMenuButton {
+    display: none;
+}
+
 .siteNav {
     display: flex;
     flex-wrap: wrap;
@@ -396,6 +400,28 @@ h3.noMatch {
     line-height: 1.3;
 }
 
+.memberCell {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 190px;
+}
+
+.memberCell > div {
+    min-width: 0;
+}
+
+.eligibleCount {
+    color: var(--text-soft);
+    font-size: 0.8em;
+}
+
+.tableNote {
+    margin: 8px 12px;
+    color: var(--text-soft);
+    font-size: 0.9em;
+}
+
 .tableShell {
     width: 100%;
     border: 1px solid var(--border);
@@ -609,7 +635,9 @@ h3.noMatch {
 }
 
 .tableMobileToolbar {
-    display: none;
+    display: flex;
+    justify-content: flex-end;
+    padding: 8px 10px;
 }
 
 .filterToggleBtn {
@@ -646,6 +674,11 @@ h3.noMatch {
         box-shadow: 8px 0 14px -12px rgba(16, 32, 51, 0.35);
     }
 
+    .modernTableV7 th:not(.stickyCol),
+    .modernTableV7 td:not(.stickyCol) {
+        min-width: 120px;
+    }
+
     .siteHeaderInner {
         min-height: 58px;
         padding: 8px 0;
@@ -658,8 +691,44 @@ h3.noMatch {
         font-size: 1.24rem;
     }
 
+    .mobileMenuButton {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 44px;
+        height: 44px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--surface);
+        color: var(--text);
+        cursor: pointer;
+    }
+
     .siteNav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        width: min(280px, 92vw);
+        max-height: calc(100dvh - 70px);
+        overflow-y: auto;
+        flex-direction: column;
+        align-items: stretch;
+        flex-wrap: nowrap;
         gap: 6px;
+        padding: 12px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        background: var(--surface);
+        box-shadow: var(--shadow);
+    }
+
+    .siteNav.menuOpen {
+        display: flex;
+    }
+
+    .siteNav .githubIconLink {
+        width: auto;
     }
 
     .siteNav a {
