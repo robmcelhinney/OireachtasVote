@@ -1,6 +1,7 @@
 import React from 'react';
 import {Link} from 'react-router-dom'
 import info from '../info.json';
+import seanadInfo from '../seanad/info.json';
 import ordinal from "ordinal";
 import { historicSeanadSessions } from "./SeanadPage";
 
@@ -49,9 +50,10 @@ const SessionSelection = (props) => {
 				</div>
 				<div className={"dail_session_ul"}>
 					<ul className={"dail_session_list"}>
-						{Object.keys(historicSeanadSessions).sort((a, b) => Number(a) - Number(b)).map((n) => (
+						{Object.keys(historicSeanadSessions).filter((n) => Number(n) !== Number(seanadInfo.seanad)).sort((a, b) => Number(a) - Number(b)).map((n) => (
 							<li key={n}><Link to={"/seanad/" + n}>{ordinal(Number(n))} Seanad</Link></li>
 						))}
+						<li><Link to="/seanad">{ordinal(Number(seanadInfo.seanad))} Seanad</Link></li>
 					</ul>
 				</div>
 			</div>
