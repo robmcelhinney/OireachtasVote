@@ -225,8 +225,11 @@ const Table = ({ members, info, house = "dail" }) => {
     member.total_votes === null || (house === "seanad" && member.total_votes >= info.totalVotes)
       ? null : <NameMarker symbol="†" title={getVoteTooltip(member.total_votes)} />;
 
-  const renderCeannMarker = (member) =>
-    house !== "seanad" && (member.ceannComhairle || member.party === "Ceann Comhairle") ? <NameMarker symbol="*" title="Ceann Comhairle" /> : null;
+  const renderChairLabel = (member) => {
+    if (!member.ceannComhairle && !(house === "dail" && member.party === "Ceann Comhairle")) return null;
+    const role = house === "seanad" ? "Cathaoirleach" : "Ceann Comhairle";
+    return <span className="chairLabel" title={`Held the role of ${role} during this term`}>{role}</span>;
+  };
 
   const headers = isMobile
     ? [
@@ -370,7 +373,7 @@ const Table = ({ members, info, house = "dail" }) => {
                       tooltip={member.total_votes === null ? null : getVoteTooltip(member.total_votes)}
                     >
                       {renderVoteMarker(member)}
-                      {renderCeannMarker(member)}
+                      {renderChairLabel(member)}
                     </NameText>
                   </td>
                   <td>{member.party}</td>
@@ -397,7 +400,7 @@ const Table = ({ members, info, house = "dail" }) => {
                   </td>
                   <td>
                     <NameText value={member.lastName}>
-                      {renderCeannMarker(member)}
+                      {renderChairLabel(member)}
                     </NameText>
                   </td>
                   <td>{member.party}</td>

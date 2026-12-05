@@ -8,6 +8,7 @@ Live site: [https://robmcelhinney.github.io/OireachtasVote/](https://robmcelhinn
 
 - Browse current and historic Dail sessions.
 - Filter and sort TD voting records in a modern data table.
+- Identify members who held the Ceann Comhairle or Cathaoirleach role during a term using the labels in the voting table.
 - Browse current and historic Seanad voting records (22nd–26th Seanads where data is available) by senator, party and panel. Participation is the share of recorded votes taken during a senator's membership, not a measure of attendance or other parliamentary work. Historic divisions with incomplete or inconsistent voter records are excluded and counted on the session page.
 - Review snapshot dates and any recorded data-quality issues on voting-record pages. The Data information page explains participation, checks and limitations.
 - Switch between `Input` and `Slider` range filtering for `Percent` and `Votes`.
