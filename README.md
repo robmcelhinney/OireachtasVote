@@ -6,12 +6,12 @@ Live site: [https://robmcelhinney.github.io/OireachtasVote/](https://robmcelhinn
 
 ## What It Does
 
-- Browse current and historic Dail sessions.
+- Browse current and historic Dáil sessions.
 - On mobile, open the navigation menu using the grid icon in the header.
 - Filter and sort voting records by member, party, constituency and participation. Filters are collapsed by default and show the number of active filters.
 - Identify members who held the Ceann Comhairle or Cathaoirleach role and see eligible vote counts. Dáil chair participation is shown as N/A because those snapshots do not account for chairing periods.
-- Browse current and historic Seanad voting records (22nd–26th Seanads where data is available) by senator, party and panel. Participation is the share of recorded votes taken during a senator's membership, not a measure of attendance or other parliamentary work. Historic divisions with incomplete or inconsistent voter records are excluded and counted on the session page.
-- Review snapshot dates and any recorded data-quality issues on voting-record pages. The Data information page explains participation, checks and limitations.
+- Browse current and historic Seanad voting records (22nd–26th Seanads where data is available) by senator, party and panel.
+- Review snapshot dates and recorded data-quality issues on voting-record pages. The Data information page explains participation, checks and limitations.
 - Switch between `Input` and `Slider` range filtering for `Percent` and `Votes`.
 - Explore the 34th and 33rd Dáil constituencies on the voting participation map, ranked by average TD participation (excluding the Ceann Comhairle). The current Dáil is selected by default. Hover or focus on a constituency to preview its TDs, or select it for their records. Seanad panels, universities and nominations are not geographic constituencies; explore their participation ranking and senators instead.
 
@@ -22,6 +22,10 @@ Data is collected from the official Oireachtas Open Data API:
 - [https://data.oireachtas.ie/](https://data.oireachtas.ie/)
 
 The Python scripts generate static JSON used by the frontend, so no backend database is required.
+
+Participation is the share of available recorded divisions in which a member voted, including recorded abstentions. It is not a measure of attendance or other parliamentary work. Missing votes in older records do not necessarily indicate absence.
+
+Seanad snapshots exclude divisions with incomplete or inconsistent voter records and report excluded divisions, incomplete member fields and duplicate voter records. Dáil snapshots do not currently include these checks. For the Seanad, the recorded Cathaoirleach's term is excluded from eligible votes unless they cast a recorded vote; temporary chairs cannot be identified from the data.
 
 ### Constituency boundaries
 
@@ -40,18 +44,18 @@ To regenerate the 34th Dáil geometry, run `python3 python/convert_constituencie
 
 ## Project Structure
 
-- `src/info.json`, `src/members.json`: current Dail snapshot used by the homepage.
-- `src/data/*info.json`, `src/data/*members.json`: historical Dail session data.
+- `src/info.json`, `src/members.json`: current Dáil snapshot used by the homepage.
+- `src/data/*info.json`, `src/data/*members.json`: historical Dáil session data.
 - `src/seanad/info.json`, `src/seanad/members.json`: current Seanad snapshot.
 - `src/seanad/history/`: available historical Seanad snapshots.
 - `src/constituencies/33.json`, `src/constituencies/34.json`: historical and current constituency SVG paths.
 - `python/OireachtasVoting.py`: current-session data builder.
 - `python/OireachtasSeanad.py`: current Seanad data builder.
-- `python/OireachtasVotingHistory.py`: historical data builder.
+- `python/OireachtasVotingHistory.py`: historical Dáil data builder.
 
 ## Getting Started
 
-Node.js 20.19+ or 22.12+ is required (Node.js 21 is not supported by Vite 8).
+Node.js 20.19.x or 22.12+ is required. Python 3 is only needed to regenerate data or boundaries.
 
 ```bash
 git clone git@github.com:robmcelhinney/OireachtasVote.git
@@ -84,11 +88,22 @@ This runs `predeploy` (`npm run build`) and publishes `dist/` to GitHub Pages.
 
 ## Refreshing The Data
 
-Generate/update JSON from the Oireachtas API:
+Generate JSON from the Oireachtas API from the repository root. The Dáil scripts require the Python `requests` package; the Seanad script uses the standard library.
+
+```bash
+python3 -m pip install requests
+```
+
+Refresh the current Dáil and Seanad snapshots:
 
 ```bash
 python3 python/OireachtasVoting.py
 python3 python/OireachtasSeanad.py
+```
+
+To refresh historical Dáil snapshots:
+
+```bash
 python3 python/OireachtasVotingHistory.py
 ```
 
