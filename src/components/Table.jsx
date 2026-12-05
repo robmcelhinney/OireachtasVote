@@ -1,6 +1,5 @@
-import React, { useCallback, useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Select from "react-select";
-import Tooltip from "@material-ui/core/Tooltip";
 import fallbackUser from "../icons/user.svg";
 
 const normalizeText = (value) =>
@@ -74,32 +73,9 @@ const TextFilter = ({ value, onChange, placeholder = "Filter..." }) => (
   <input type="text" value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} />
 );
 
-const NameMarker = ({ symbol, title }) => (
-  <Tooltip title={title} enterDelay={300} leaveDelay={100} placement="top">
-    <span className="memberNameMarker" aria-label={title}>
-      {symbol}
-    </span>
-  </Tooltip>
+const NameText = ({ value, children }) => (
+  <span className="memberNameText">{value}{children}</span>
 );
-
-const NameText = ({ value, tooltip, children }) => {
-  const content = (
-    <span className="memberNameText">
-      {value}
-      {children}
-    </span>
-  );
-
-  if (!tooltip) {
-    return content;
-  }
-
-  return (
-    <Tooltip title={tooltip} enterDelay={300} leaveDelay={100} placement="top">
-      <span>{content}</span>
-    </Tooltip>
-  );
-};
 
 const Table = ({ members, info, house = "dail" }) => {
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
@@ -130,7 +106,6 @@ const Table = ({ members, info, house = "dail" }) => {
     setShowFilters(!isMobile);
   }, [isMobile]);
 
-  const getVoteTooltip = useCallback((totalVotes) => `${house === "seanad" ? "Senator" : "TD"} available for ${totalVotes} votes.`, [house]);
 
   const partyOptions = useMemo(() => {
     const fromInfo = (info.parties || []).map((party) => ({ label: party.label, value: party.label }));
@@ -221,9 +196,10 @@ const Table = ({ members, info, house = "dail" }) => {
     return sortBy.dir === "asc" ? "▲" : "▼";
   };
 
-  const renderVoteMarker = (member) =>
-    member.total_votes === null || (house === "seanad" && member.total_votes >= info.totalVotes)
-      ? null : <NameMarker symbol="†" title={getVoteTooltip(member.total_votes)} />;
+  const renderEligibilityLabel = (member) => {
+    if (typeof member.total_votes !== "number" || (house === "seanad" && member.total_votes >= info.totalVotes)) return null;
+    return <span className="eligibilityLabel">{house === "dail" ? "Partial term · " : ""}{member.total_votes} eligible votes</span>;
+  };
 
   const renderChairLabel = (member) => {
     if (!member.ceannComhairle && !(house === "dail" && member.party === "Ceann Comhairle")) return null;
@@ -368,11 +344,8 @@ const Table = ({ members, info, house = "dail" }) => {
               {isMobile ? (
                 <>
                   <td className="stickyCol">
-                    <NameText
-                      value={`${member.firstName} ${member.lastName}`}
-                      tooltip={member.total_votes === null ? null : getVoteTooltip(member.total_votes)}
-                    >
-                      {renderVoteMarker(member)}
+                    <NameText value={`${member.firstName} ${member.lastName}`}>
+                      {renderEligibilityLabel(member)}
                       {renderChairLabel(member)}
                     </NameText>
                   </td>
@@ -394,8 +367,8 @@ const Table = ({ members, info, house = "dail" }) => {
                     </a>
                   </td>
                   <td>
-                    <NameText value={member.firstName} tooltip={member.total_votes === null ? null : getVoteTooltip(member.total_votes)}>
-                      {renderVoteMarker(member)}
+                    <NameText value={member.firstName}>
+                      {renderEligibilityLabel(member)}
                     </NameText>
                   </td>
                   <td>

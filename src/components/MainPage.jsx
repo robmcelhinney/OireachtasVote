@@ -154,7 +154,7 @@ class MainPage extends React.Component {
 						<div className={"filterRow"}>{this.getFormGroup()}</div>
 					</div>
 					<Table members={data} info={info}/>
-					<p>The Ceann Comhairle label identifies a TD who held the role during the term. A dagger (†) marks a TD who was not present for the full term; hover over it for more info.</p>
+					<p>The Ceann Comhairle label identifies a TD who held the role during the term. Partial-term labels show the number of votes available to a TD who served for only part of the term.</p>
 					<Info info={info}/>
 				</div>
 			</>
