@@ -1,8 +1,11 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 
 const SiteHeader = () => {
   const [theme, setTheme] = useState("light");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuButton = useRef(null);
+  const header = useRef(null);
 
   useEffect(() => {
     const storedTheme = window.localStorage.getItem("oireachtas-theme");
@@ -13,6 +16,15 @@ const SiteHeader = () => {
     document.documentElement.style.colorScheme = nextTheme;
   }, []);
 
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const dismissOutside = (event) => {
+      if (header.current && !header.current.contains(event.target)) setMenuOpen(false);
+    };
+    document.addEventListener("pointerdown", dismissOutside);
+    return () => document.removeEventListener("pointerdown", dismissOutside);
+  }, [menuOpen]);
+
   const toggleTheme = () => {
     const nextTheme = theme === "dark" ? "light" : "dark";
     setTheme(nextTheme);
@@ -22,16 +34,31 @@ const SiteHeader = () => {
   };
 
   return (
-    <header className="siteHeader">
+    <header className="siteHeader" ref={header} onKeyDown={(event) => {
+      if (event.key === "Escape" && menuOpen) {
+        setMenuOpen(false);
+        menuButton.current?.focus();
+      }
+    }}>
       <div className="siteHeaderInner">
-        <Link className="brandLink" to="/">
+        <Link className="brandLink" to="/" onClick={() => setMenuOpen(false)}>
           Oireachtas Vote
         </Link>
-        <nav className="siteNav" aria-label="Primary">
-          <Link to="/">Dáil</Link>
-          <Link to="/seanad">Seanad</Link>
-          <Link to="/session/">Historic</Link>
-          <Link to="/attendance">Voting Participation</Link>
+        <button type="button" className="mobileMenuButton" ref={menuButton}
+          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={menuOpen} aria-controls="primary-navigation"
+          onClick={() => setMenuOpen((open) => !open)}>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+            <circle cx="5" cy="5" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="19" cy="5" r="2"/>
+            <circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/>
+            <circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="19" r="2"/>
+          </svg>
+        </button>
+        <nav id="primary-navigation" className={menuOpen ? "siteNav menuOpen" : "siteNav"} aria-label="Primary">
+          <Link to="/" onClick={() => setMenuOpen(false)}>Dáil</Link>
+          <Link to="/seanad" onClick={() => setMenuOpen(false)}>Seanad</Link>
+          <Link to="/session/" onClick={() => setMenuOpen(false)}>Historic</Link>
+          <Link to="/attendance" onClick={() => setMenuOpen(false)}>Voting Participation</Link>
           <a
             className="githubIconLink"
             href="https://github.com/robmcelhinney/OireachtasVote"
