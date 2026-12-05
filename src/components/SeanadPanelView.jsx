@@ -25,7 +25,7 @@ const SeanadPanelView = () => {
     <h2>Senators by panel</h2>
     <label>Panel or nomination {" "}<select value={panel} onChange={(event) => setPanel(event.target.value)}><option value="">All</option>{panels.map((name) => <option key={name} value={name}>{name}</option>)}</select></label>
     <Table key={panel} members={panel ? members.filter((member) => member.constituency === panel) : members} info={info} house="seanad" />
-    <p>An eligible-votes label indicates fewer eligible votes than the session total, including due to a partial term or time as Cathaoirleach. N/A means no eligible votes.</p>
+    <p>Eligible votes can be fewer than the session total because of a partial term or time as Cathaoirleach. N/A means no eligible votes.</p>
   </div>;
 };
 

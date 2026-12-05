@@ -55,7 +55,7 @@ const SeanadPage = ({ match }) => {
       <p>Participation is the percentage of recorded votes in which a senator voted, out of the votes available during their membership. It is not a measure of attendance or other parliamentary work. Votes during a senator’s recorded term as Cathaoirleach are excluded unless they voted; temporary chairs cannot be identified in the data.</p>
     </div>
     <Table key={session || "current"} members={sessionMembers} info={sessionInfo} house="seanad" />
-    <p>The Cathaoirleach label identifies a senator who held the role during the term. An eligible-votes label indicates fewer eligible votes than the session total, including because of a partial term or time as Cathaoirleach. N/A means there were no eligible votes.</p>
+    <p>The Cathaoirleach label identifies a senator who held the role during the term. Eligible votes can be fewer than the session total because of a partial term or time as Cathaoirleach. N/A means there were no eligible votes.</p>
     <Info info={sessionInfo} includeZeroVotes />
   </div>
   );

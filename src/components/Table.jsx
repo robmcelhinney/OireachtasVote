@@ -79,14 +79,12 @@ const NameText = ({ value, children }) => (
 
 const Table = ({ members, info, house = "dail" }) => {
   const [isMobile, setIsMobile] = useState(window.innerWidth <= 768);
-  const [showFilters, setShowFilters] = useState(window.innerWidth > 768);
+  const [showFilters, setShowFilters] = useState(false);
   const [sortBy, setSortBy] = useState({ key: "percentVotes", dir: "asc" });
   const [pageIndex, setPageIndex] = useState(0);
   const [pageSize, setPageSize] = useState(15);
 
   const [nameFilter, setNameFilter] = useState("");
-  const [firstNameFilter, setFirstNameFilter] = useState("");
-  const [lastNameFilter, setLastNameFilter] = useState("");
   const [constituencyFilter, setConstituencyFilter] = useState("");
   const [partyFilter, setPartyFilter] = useState([]);
   const [percentMin, setPercentMin] = useState("");
@@ -102,9 +100,6 @@ const Table = ({ members, info, house = "dail" }) => {
     return () => window.removeEventListener("resize", resize);
   }, []);
 
-  useEffect(() => {
-    setShowFilters(!isMobile);
-  }, [isMobile]);
 
 
   const partyOptions = useMemo(() => {
@@ -114,6 +109,10 @@ const Table = ({ members, info, house = "dail" }) => {
     return uniq.map((label) => ({ label, value: label }));
   }, [info.parties, members]);
 
+  const memberEligibleVotes = (member) => typeof member.total_votes === "number" ? member.total_votes : info.totalVotes;
+  const isChair = (member) => member.ceannComhairle || (house === "dail" && member.party === "Ceann Comhairle");
+  const percentUnavailable = (member) => house === "dail" ? isChair(member) : member.total_votes === 0;
+
   const filteredMembers = useMemo(() => {
     const pMin = percentMin === "" ? -Infinity : Number(percentMin);
     const pMax = percentMax === "" ? Infinity : Number(percentMax);
@@ -121,26 +120,19 @@ const Table = ({ members, info, house = "dail" }) => {
     const vMax = votesMax === "" ? Infinity : Number(votesMax);
 
     return members.filter((member) => {
-      if (isMobile) {
-        const fullName = `${member.firstName} ${member.lastName}`;
-        if (nameFilter && !normalizeText(fullName).includes(normalizeText(nameFilter))) return false;
-      } else {
-        if (firstNameFilter && !normalizeText(member.firstName).includes(normalizeText(firstNameFilter))) return false;
-        if (lastNameFilter && !normalizeText(member.lastName).includes(normalizeText(lastNameFilter))) return false;
-        if (constituencyFilter && !normalizeText(member.constituency).includes(normalizeText(constituencyFilter))) return false;
-        if (member.votes < vMin || member.votes > vMax) return false;
-      }
-
+      const fullName = `${member.firstName} ${member.lastName}`;
+      if (nameFilter && !normalizeText(fullName).includes(normalizeText(nameFilter))) return false;
+      if (constituencyFilter && !normalizeText(member.constituency).includes(normalizeText(constituencyFilter))) return false;
+      if (member.votes < vMin || member.votes > vMax) return false;
       if (partyFilter.length > 0 && !partyFilter.includes(member.party)) return false;
-      if (member.percentVotes < pMin || member.percentVotes > pMax) return false;
+      const unavailable = house === "dail" ? member.ceannComhairle || member.party === "Ceann Comhairle" : member.total_votes === 0;
+      if ((percentMin !== "" || percentMax !== "") && (unavailable || member.percentVotes < pMin || member.percentVotes > pMax)) return false;
       return true;
     });
   }, [
     members,
-    isMobile,
+    house,
     nameFilter,
-    firstNameFilter,
-    lastNameFilter,
     constituencyFilter,
     partyFilter,
     percentMin,
@@ -153,8 +145,11 @@ const Table = ({ members, info, house = "dail" }) => {
     const data = [...filteredMembers];
     const { key, dir } = sortBy;
     data.sort((a, b) => {
-      const aValue = a[key];
-      const bValue = b[key];
+      const unavailable = (member) => house === "dail" ? member.ceannComhairle || member.party === "Ceann Comhairle" : member.total_votes === 0;
+      if (key === "percentVotes" && unavailable(a) !== unavailable(b)) return unavailable(a) ? 1 : -1;
+      const aValue = key === "eligibleVotes" ? (unavailable(a) && house === "dail" ? null : memberEligibleVotes(a)) : a[key];
+      const bValue = key === "eligibleVotes" ? (unavailable(b) && house === "dail" ? null : memberEligibleVotes(b)) : b[key];
+      if (key === "eligibleVotes" && (aValue === null || bValue === null)) return aValue === bValue ? 0 : aValue === null ? 1 : -1;
 
       if (typeof aValue === "number" && typeof bValue === "number") {
         return dir === "asc" ? aValue - bValue : bValue - aValue;
@@ -167,7 +162,7 @@ const Table = ({ members, info, house = "dail" }) => {
       return 0;
     });
     return data;
-  }, [filteredMembers, sortBy]);
+  }, [filteredMembers, sortBy, house, info.totalVotes]);
 
   const pageCount = Math.max(1, Math.ceil(sortedMembers.length / pageSize));
 
@@ -196,10 +191,8 @@ const Table = ({ members, info, house = "dail" }) => {
     return sortBy.dir === "asc" ? "▲" : "▼";
   };
 
-  const renderEligibilityLabel = (member) => {
-    if (typeof member.total_votes !== "number" || (house === "seanad" && member.total_votes >= info.totalVotes)) return null;
-    return <span className="eligibilityLabel">{house === "dail" ? "Partial term · " : ""}{member.total_votes} eligible votes</span>;
-  };
+  const hasDailChair = house === "dail" && members.some(isChair);
+  const activeFilterCount = [nameFilter, constituencyFilter, partyFilter.length, percentMin || percentMax, votesMin || votesMax].filter(Boolean).length;
 
   const renderChairLabel = (member) => {
     if (!member.ceannComhairle && !(house === "dail" && member.party === "Ceann Comhairle")) return null;
@@ -207,36 +200,23 @@ const Table = ({ members, info, house = "dail" }) => {
     return <span className="chairLabel" title={`Held the role of ${role} during this term`}>{role}</span>;
   };
 
-  const headers = isMobile
-    ? [
-        { key: "fullName", label: "Name", sortable: false },
-        { key: "party", label: "Party", sortable: true },
-        { key: "percentVotes", label: "Percent", sortable: true },
-      ]
-    : [
-        { key: "photo", label: "Photo", sortable: false },
-        { key: "firstName", label: "First Name", sortable: true },
-        { key: "lastName", label: "Last Name", sortable: true },
-        { key: "party", label: "Party", sortable: true },
-        { key: "constituency", label: house === "seanad" ? "Panel" : "Constituency", sortable: true },
-        { key: "percentVotes", label: "Percent", sortable: true },
-        { key: "votes", label: "Votes", sortable: true },
-      ];
+  const headers = [
+    { key: "fullName", label: "Member", sortable: true },
+    { key: "party", label: "Party", sortable: true },
+    { key: "constituency", label: house === "seanad" ? "Panel" : "Constituency", sortable: true },
+    { key: "percentVotes", label: "Percent", sortable: true },
+    { key: "votes", label: "Votes", sortable: true },
+    ...(!isMobile ? [{ key: "eligibleVotes", label: "Eligible votes", sortable: true }] : []),
+  ];
 
   return (
     <div className="tableShell" aria-label="Voting table">
-      {isMobile ? (
-        <div className="tableMobileToolbar">
-          <button
-            type="button"
-            className={showFilters ? "filterToggleBtn active" : "filterToggleBtn"}
-            onClick={() => setShowFilters((value) => !value)}
-            aria-expanded={showFilters}
-          >
-            {showFilters ? "Hide Filters" : "Show Filters"}
-          </button>
-        </div>
-      ) : null}
+      <div className="tableMobileToolbar">
+        <button type="button" className={showFilters ? "filterToggleBtn active" : "filterToggleBtn"}
+          onClick={() => setShowFilters((value) => !value)} aria-expanded={showFilters}>
+          {showFilters ? "Hide filters" : "Show filters"}{activeFilterCount > 0 ? ` (${activeFilterCount} active)` : ""}
+        </button>
+      </div>
       <div className="tableScrollX">
       <table className="modernTableV7">
         <thead>
@@ -244,7 +224,7 @@ const Table = ({ members, info, house = "dail" }) => {
             {headers.map((header) => (
               <th
                 key={header.key}
-                className={header.key === "photo" || header.key === "fullName" ? "stickyCol" : ""}
+                className={header.key === "fullName" ? "stickyCol" : ""}
                 onClick={header.sortable ? () => setSort(header.key) : undefined}
               >
                 <div className="thContent">
@@ -254,8 +234,6 @@ const Table = ({ members, info, house = "dail" }) => {
                 {showFilters ? (
                 <div className="filterControl" onClick={(event) => event.stopPropagation()}>
                   {header.key === "fullName" ? <TextFilter value={nameFilter} onChange={setNameFilter} /> : null}
-                  {header.key === "firstName" ? <TextFilter value={firstNameFilter} onChange={setFirstNameFilter} /> : null}
-                  {header.key === "lastName" ? <TextFilter value={lastNameFilter} onChange={setLastNameFilter} /> : null}
                   {header.key === "constituency" ? <TextFilter value={constituencyFilter} onChange={setConstituencyFilter} /> : null}
                   {header.key === "party" ? <PartyFilter options={partyOptions} value={partyFilter} onChange={setPartyFilter} /> : null}
                   {header.key === "percentVotes" ? (
@@ -341,47 +319,24 @@ const Table = ({ members, info, house = "dail" }) => {
         <tbody>
           {pagedMembers.map((member) => (
             <tr key={member.member_id}>
-              {isMobile ? (
-                <>
-                  <td className="stickyCol">
-                    <NameText value={`${member.firstName} ${member.lastName}`}>
-                      {renderEligibilityLabel(member)}
-                      {renderChairLabel(member)}
-                    </NameText>
-                  </td>
-                  <td>{member.party}</td>
-                  <td>{house === "seanad" && member.total_votes === 0 ? "N/A" : `${member.percentVotes}%`}</td>
-                </>
-              ) : (
-                <>
-                  <td className="stickyCol">
-                    <a href={`https://www.oireachtas.ie/en/members/member/${member.member_id}`}>
-                      <img
-                        alt={house === "seanad" ? "senator" : "td"}
-                        className="member__avatar"
-                        src={`https://data.oireachtas.ie/ie/oireachtas/member/id/${member.member_id}/image/thumb`}
-                        onError={(event) => {
-                          event.target.src = fallbackUser;
-                        }}
-                      />
-                    </a>
-                  </td>
-                  <td>
-                    <NameText value={member.firstName}>
-                      {renderEligibilityLabel(member)}
-                    </NameText>
-                  </td>
-                  <td>
-                    <NameText value={member.lastName}>
-                      {renderChairLabel(member)}
-                    </NameText>
-                  </td>
-                  <td>{member.party}</td>
-                  <td>{member.constituency}</td>
-                  <td>{house === "seanad" && member.total_votes === 0 ? "N/A" : `${member.percentVotes}%`}</td>
-                  <td>{member.votes}</td>
-                </>
-              )}
+              <td className="stickyCol">
+                <div className="memberCell">
+                  <a href={`https://www.oireachtas.ie/en/members/member/${member.member_id}`} aria-label={`View ${member.firstName} ${member.lastName} on the Oireachtas website`}>
+                    <img alt="" className="member__avatar" src={`https://data.oireachtas.ie/ie/oireachtas/member/id/${member.member_id}/image/thumb`}
+                      onError={(event) => { event.target.src = fallbackUser; }} />
+                  </a>
+                  <div>
+                    <NameText value={`${member.firstName} ${member.lastName}`}>{renderChairLabel(member)}</NameText>
+                    {house === "dail" && typeof member.total_votes === "number" && !isChair(member) && <span className="eligibilityLabel">Partial term</span>}
+                    {isMobile && <div className="eligibleCount">{house === "dail" && isChair(member) ? "Eligible votes unavailable" : `${memberEligibleVotes(member)} eligible votes`}</div>}
+                  </div>
+                </div>
+              </td>
+              <td>{member.party}</td>
+              <td>{member.constituency}</td>
+              <td>{percentUnavailable(member) ? <span title={house === "dail" ? "Chairing periods are not accounted for in this snapshot" : "No eligible votes"}>N/A</span> : `${member.percentVotes}%`}</td>
+              <td>{member.votes}</td>
+              {!isMobile && <td>{house === "dail" && isChair(member) ? "N/A" : memberEligibleVotes(member)}</td>}
             </tr>
           ))}
           {pagedMembers.length === 0 ? (
@@ -394,6 +349,7 @@ const Table = ({ members, info, house = "dail" }) => {
         </tbody>
       </table>
       </div>
+      {hasDailChair && <p className="tableNote">N/A: the Dáil snapshot does not account for time spent as Ceann Comhairle, so participation and eligible votes are not shown for members who held the role during the term.</p>}
 
       <div className="tablePagination">
         <button type="button" onClick={() => setPageIndex(0)} disabled={pageIndex === 0}>
