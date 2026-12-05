@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 
 function Footer() {
 	return (
@@ -21,6 +22,7 @@ function Footer() {
 							GitHub
 						</a>
 					</p>
+					<p className="footerText"><Link to="/data-information">Data information</Link></p>
 				</div>
 			</footer>
 		);

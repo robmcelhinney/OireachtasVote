@@ -9,6 +9,7 @@ const SessionSelection = lazy(() => import("./SessionSelection"));
 const AttendanceMap = lazy(() => import("./AttendanceMap"));
 const SeanadPage = lazy(() => import("./SeanadPage"));
 const SeanadPanelView = lazy(() => import("./SeanadPanelView"));
+const DataInformation = lazy(() => import("./DataInformation"));
 
 class App extends React.Component {
 	render() {
@@ -26,6 +27,7 @@ class App extends React.Component {
 									<Route path="/attendance" component={AttendanceMap}/>
 									<Route path="/seanad/:id" exact component={SeanadPage}/>
 									<Route path="/seanad" exact component={SeanadPage}/>
+									<Route path="/data-information" exact component={DataInformation}/>
 									<Route path="*" component={SessionSelection} status={404} />
 								</Switch>
 							</main>

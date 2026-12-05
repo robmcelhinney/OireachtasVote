@@ -4,6 +4,7 @@ import Checkbox from '@material-ui/core/Checkbox';
 import FormGroup from '@material-ui/core/FormGroup';
 import Table from './Table';
 import Info from "./Info";
+import DataQuality from "./DataQuality";
 import ordinal from "ordinal";
 import {Link} from "react-router-dom";
 import {getData} from "./helper";
@@ -149,12 +150,12 @@ class MainPage extends React.Component {
 						<h3 className={"subHeader"}>{formatDate(info.dailStartDate)} - {dail_end_date}</h3>
 						<p className={"sessionStat"}>Data source: <a href="https://data.oireachtas.ie/">data.oireachtas.ie</a></p>
 						<p className={"sessionStat"}>Total Votes during session: <strong>{info.totalVotes}</strong></p>
+						<DataQuality info={info} members={this.state.members} house="dail" />
 						<div className={"filterRow"}>{this.getFormGroup()}</div>
 					</div>
 					<Table members={data} info={info}/>
-					<p>An asterisk (*) next to a member&apos;s name indicates the Ceann Comhairle. A dagger (†) marks a TD who was not present for the full term, and you can hover over the symbol for more info.</p>
+					<p>The Ceann Comhairle label identifies a TD who held the role during the term. Partial-term labels show the number of votes available to a TD who served for only part of the term.</p>
 					<Info info={info}/>
-					<p><span className={"should_be"}>*should be*</span> Accurate as of {info.dateCreated}</p>
 				</div>
 			</>
 		);
