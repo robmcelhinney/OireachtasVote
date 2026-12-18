@@ -1,1 +1,0 @@
-import{i as e,n as t,o as n}from"./index-bd7RAIYi.js";import{_ as r}from"./DataQuality-Bv8HAydk.js";import i from"./MainPage-Dq02GF1a.js";import a from"./SessionSelection-C4fwdCYC.js";n();var o=t();function s(){let{id:t}=e();return Array.from({length:r.dail},(e,t)=>t+1).includes(Number(t))?(0,o.jsx)(i,{session:Number(t)}):(0,o.jsx)(a,{dail_session:t})}export{s as default};
